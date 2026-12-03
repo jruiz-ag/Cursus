@@ -6,15 +6,15 @@
 #    By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/19 19:26:12 by jruiz-ag          #+#    #+#              #
-#    Updated: 2026/11/19 19:54:32 by jruiz-ag         ###   ########.fr        #
+#    Updated: 2026/12/03 12:28:13 by jruiz-ag         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -pthread
+CFLAGS = -g -Wall -Werror -Wextra -pthread
 RM = rm -rf
 
-SRCS = main.c parser.c
+SRCS = main.c parser.c time.c error.c launch.c
 OBJ_DIR = obj
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 HEADER = codexion.h
@@ -41,3 +41,5 @@ clean:
 fclean: clean
 	@$(RM) $(NAME)
 	@echo "Full clean done"
+
+re : clean all
