@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for the Exporter module and maze file format specifications."""
 
 from pathlib import Path

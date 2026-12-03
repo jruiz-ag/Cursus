@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for the Solver module and BFS pathfinding algorithm."""
 
 import pytest

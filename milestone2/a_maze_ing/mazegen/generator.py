@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Reusable Maze Generator Module for external integration."""
 
 from pydantic import BaseModel, Field, PrivateAttr, model_validator

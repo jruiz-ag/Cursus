@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """
 Template definitions for embedding visual
 patterns and easter eggs into the maze.

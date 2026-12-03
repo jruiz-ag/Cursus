@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 #!/usr/bin/env python3
 """Main entry point for the A-Maze-ing maze generator and interactive menu."""
 

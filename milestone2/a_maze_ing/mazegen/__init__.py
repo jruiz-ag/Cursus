@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Mazegen package for procedural maze generation."""
 
 from mazegen.builder import Builder

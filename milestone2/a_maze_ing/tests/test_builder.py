@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for the Builder module and maze generation logic."""
 
 import pytest

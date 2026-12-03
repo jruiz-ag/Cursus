@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """
 Terminal ANSI Visualizer Module for Maze generation,
 play, and solution.

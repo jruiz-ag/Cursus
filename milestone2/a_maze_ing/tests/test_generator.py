@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for the MazeGenerator facade class and high-level API."""
 
 from pathlib import Path

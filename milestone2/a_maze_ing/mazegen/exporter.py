@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Maze File Exporter Module."""
 
 from pathlib import Path

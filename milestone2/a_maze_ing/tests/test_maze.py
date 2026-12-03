@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for the Maze model and bitwise matrix operations."""
 
 import pytest

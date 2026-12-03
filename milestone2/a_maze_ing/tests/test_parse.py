@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Unit tests for configuration parsing and Pydantic validation."""
 
 from pathlib import Path

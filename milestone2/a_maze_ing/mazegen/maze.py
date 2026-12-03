@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Maze data structure and bitwise state management."""
 
 from typing import Any

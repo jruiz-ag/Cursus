@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """UI package for A-Maze-ing."""
 
 from ui import play_mode

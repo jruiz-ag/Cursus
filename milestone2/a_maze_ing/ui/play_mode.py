@@ -1,3 +1,5 @@
+#!/usr/bin/env python3.10
+
 """Interactive WASD player navigation and game mode logic."""
 
 from pathlib import Path
