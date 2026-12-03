@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/03 14:38:21 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:28:12 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,8 +133,8 @@ static void	*loop(void *arg)
 		}
 		else
 		{
-			ft_fifo(0, id, org);
 			pthread_mutex_lock(org->sensitive);
+			ft_fifo(0, id, org);
 			while (is_after_fifo(id, d1, org)&& (coder->kill==0))
 			{
 				pthread_mutex_unlock(org->sensitive);
@@ -275,8 +275,10 @@ static void control_burnout(t_organisation org, t_config *config)
 			pthread_mutex_lock(org.sensitive);
 			while(i < config->number_of_coders)
 				org.coders[i++].kill = 1;
+			printf("All coders complete the required compiles. Well done!\n");
 			pthread_mutex_unlock(org.sensitive);
 			flag = 1;
+			
 		}
 	}
 }

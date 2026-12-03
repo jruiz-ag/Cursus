@@ -6,11 +6,11 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:47:25 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/11/20 16:21:52 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/03 18:52:57 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "codexion.h"
+#include "../codexion.h"
 
 /**
  * @brief Validate if there is only digit into a string.
@@ -66,21 +66,21 @@ static int	ft_atoi(char *str)
  * @param config Direction of the pointer of the structure.
  * @param argv The args given in the input.
  */
-static void	ft_construct(t_config **config, char **argv)
+static void	ft_construct(t_config *config, char **argv)
 {
-	(*config)->number_of_coders = ft_atoi(argv[1]);
-	(*config)->time_to_burnout = ft_atoi(argv[2]);
-	(*config)->time_to_compile = ft_atoi(argv[3]);
-	(*config)->time_to_debug = ft_atoi(argv[4]);
-	(*config)->time_to_refactor = ft_atoi(argv[5]);
-	(*config)->number_of_compiles_required = ft_atoi(argv[6]);
-	(*config)->dongle_cooldown = ft_atoi(argv[7]);
+	config->number_of_coders = ft_atoi(argv[1]);
+	config->time_to_burnout = ft_atoi(argv[2]);
+	config->time_to_compile = ft_atoi(argv[3]);
+	config->time_to_debug = ft_atoi(argv[4]);
+	config->time_to_refactor = ft_atoi(argv[5]);
+	config->number_of_compiles_required = ft_atoi(argv[6]);
+	config->dongle_cooldown = ft_atoi(argv[7]);
 	if (!strcmp(argv[8], "fifo"))
-		(*config)->scheduler = 0;
+		config->scheduler = 0;
 	else if (!strcmp(argv[8], "edf"))
-		(*config)->scheduler = 1;
+		config->scheduler = 1;
 	else
-		(*config)->scheduler = -1;
+		config->scheduler = -1;
 }
 
 /**
@@ -109,16 +109,10 @@ static int	ft_is_valid(t_config *config)
 	return (1);
 }
 
-t_config	*ft_parser(char **argv)
+int	ft_parser(char **argv, t_config *config)
 {
-	t_config	*config;
-
-	config = malloc(sizeof(t_config));
-	ft_construct(&config, argv);
+	ft_construct(config, argv);
 	if (!ft_is_valid(config))
-	{
-		free(config);
-		return (NULL);
-	}
-	return (config);
+		return (-1);
+	return (0);
 }
