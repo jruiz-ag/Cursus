@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/03 19:34:20 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:15:47 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ typedef struct e_allocator
 	pthread_mutex_t	*dongles;
 	pthread_cond_t	*cond;
 	pthread_mutex_t	*sensitive;
+	t_config		config;
 }	t_allocator;
 
 /**
@@ -135,15 +136,9 @@ void			ft_free(t_organisation *organisation, t_config *config);
 /**
  * @brief Free allocated memory in the middle of a failed allocation.
  * @param to_clean structure with the whole info to correctly freed.
+ * @return -1 because of being an error.
  */
-void			ft_clear(t_allocator *to_clean);
-
-/**
- * @brief Create a heap in order for the fifo management.
- * @param config The parameters that control the amount of possible coders.
- * @return A list with all of the values as -1.
- */
-int				*gen_heap(t_config *config);
+int				ft_clear(t_allocator *to_clean);
 
 /**
  * @brief Create the whole organisation for thread management.
@@ -151,7 +146,7 @@ int				*gen_heap(t_config *config);
  * @param org The pointer to overwrite the whole information for the control.
  * @return 0 if all is perfect, 1 in case of errors.
  */
-int				ft_creation(t_organisation *org, t_config config);
+int				ft_creation(t_organisation *org, t_config *config);
 
 /**
  * @brief Print any of the typical cases in a control way with a mutex.
@@ -160,5 +155,39 @@ int				ft_creation(t_organisation *org, t_config config);
  * @param ms In which timestamp the action is performed.
  */
 void			printer(pthread_mutex_t *sensitive, int type, int id, int ms);
+
+/**
+ * @brief Introduce a new value in the fifo heap or remove any position.
+ * @param type Depends on the type of operation insert or remove.
+ * @param id Which coder are we threating.
+ * @param org Pointer to the whole information where the heap is contained.
+ */
+void			ft_fifo(int type, int id, t_organisation *org);
+
+/**
+ * @brief Control if a coder is after his mate with the dongle they shared
+ * 	based on the fifo politics.
+ * @param id Which coder are we threating as base.
+ * @param dg Which dongle he want to use.
+ * @param org Pointer to the whole information.
+ * @return 1 in the case of being after, 0 in other case having priority.
+ */
+int				is_after_fifo(int id, int dg, t_organisation *org);
+
+/**
+ * @brief Control if a coder is after his mate with the dongle they shared
+ * 	based on the edf politics.
+ * @param id Which coder are we threating as base.
+ * @param dg Which dongle he want to use.
+ * @param org Pointer to the whole information.
+ * @return 1 in the case of being after, 0 in other case having priority.
+ */
+int				is_after_edf(int id, int dg, t_organisation *org);
+
+/**
+ * @brief Perform the activity of each thread.
+ * @param arg An anonymous pointer of the number of thread received.
+ */
+void			*loop(void *arg);
 
 #endif

@@ -6,11 +6,11 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:48:01 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/03 19:31:45 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:17:07 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "codexion.h"
+#include "../codexion.h"
 
 int	ft_time(void)
 {

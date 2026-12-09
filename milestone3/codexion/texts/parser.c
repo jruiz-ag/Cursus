@@ -6,26 +6,36 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:47:25 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/03 18:52:57 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:14:38 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
 /**
- * @brief Validate if there is only digit into a string.
+ * @brief Validate if a string is full or partial made of digits.
  * @param str Pointer to the string.
  * @return 1 if its made only by digits, 0 in other case.
  */
-static int	ft_only_digits(char *str)
+static int	ft_only_digits(int type, char *str)
 {
+	if (type == 0)
+	{
+		while (*str)
+		{
+			if ((*str < '0') || (*str > '9'))
+				return (0);
+			++str;
+		}
+		return (1);
+	}
 	while (*str)
 	{
-		if ((*str < '0') || (*str > '9'))
-			return (0);
+		if ((*str >= '0') && (*str <= '9'))
+			return (1);
 		++str;
 	}
-	return (1);
+	return (0);
 }
 
 /**
@@ -48,13 +58,12 @@ static int	ft_atoi(char *str)
 			sign = -1;
 		++str;
 	}
-	if (!ft_only_digits(str))
+	if (!ft_only_digits(0, str))
 		return (-1);
+	while (str[cont] == '0')
+		++str;
 	while (str[cont])
-	{
-		nbr = nbr * 10 + (str[cont] - '0');
-		++cont;
-	}
+		nbr = nbr * 10 + (str[cont++] - '0');
 	nbr *= sign;
 	if ((cont > 10) || (nbr < -2147483648) || (nbr > 2147483647))
 		return (-1);
@@ -74,7 +83,10 @@ static void	ft_construct(t_config *config, char **argv)
 	config->time_to_debug = ft_atoi(argv[4]);
 	config->time_to_refactor = ft_atoi(argv[5]);
 	config->number_of_compiles_required = ft_atoi(argv[6]);
-	config->dongle_cooldown = ft_atoi(argv[7]);
+	if (ft_atoi(argv[7]) == 0 && !(ft_only_digits(1, argv[7])))
+		config->dongle_cooldown = -1;
+	else
+		config->dongle_cooldown = ft_atoi(argv[7]);
 	if (!strcmp(argv[8], "fifo"))
 		config->scheduler = 0;
 	else if (!strcmp(argv[8], "edf"))
@@ -102,7 +114,7 @@ static int	ft_is_valid(t_config *config)
 		return (0);
 	if (config->number_of_compiles_required < 1)
 		return (0);
-	if (config->dongle_cooldown < 1)
+	if (config->dongle_cooldown < 0)
 		return (0);
 	if (config->scheduler == -1)
 		return (0);

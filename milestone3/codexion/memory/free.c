@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:39:38 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/03 19:13:46 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:23:09 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_free(t_organisation *organisation, t_config *config)
 	free(organisation->dongles);
 }
 
-void	ft_clear(t_allocator *to_clean)
+int	ft_clear(t_allocator *to_clean)
 {
 	if (to_clean->info_coders)
 		free(to_clean->info_coders);
@@ -46,4 +46,5 @@ void	ft_clear(t_allocator *to_clean)
 		free(to_clean->cond);
 	if (to_clean->sensitive)
 		free(to_clean->sensitive);
+	return (-1);
 }

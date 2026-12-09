@@ -1,0 +1,106 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main_thread.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
+/*   Updated: 2026/12/04 13:15:36 by jruiz-ag         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../codexion.h"
+
+/**
+ * @brief Revise if any coder has reached its possible limit to compile.
+ * @param organisation All of the coders and dongles info.
+ * @param config Pointer to all the configuration about times and cooldown.
+ * @param total Pointer to measure the amount of coders who have finished.
+ * @param flag Pointer to control if any thread have burned out.
+ */
+static void	revision_burnout(t_organisation org, t_config *config,
+							int *total, int *flag)
+{
+	int			cont;
+	int			i;
+	t_coders	*coder;
+
+	cont = 0;
+	while (cont < config->number_of_coders)
+	{
+		coder = &org.coders[cont];
+		pthread_mutex_lock(org.sensitive);
+		if (((ft_time() - coder->last_compile) > config->time_to_burnout)
+			&& (coder->compiles_left != 0))
+		{
+			printf("%d %d burned out\n", ft_time() - org.ref_time, cont + 1);
+			i = 0;
+			while (i < config->number_of_coders)
+				org.coders[i++].kill = 1;
+			*flag = 1;
+			pthread_mutex_unlock(org.sensitive);
+			break ;
+		}
+		if (org.coders[cont].compiles_left == 0)
+			(*total)++;
+		pthread_mutex_unlock(org.sensitive);
+		cont++;
+	}
+}
+
+/**
+ * @brief The main thread keep controlling when the execution finish.
+ * @param organisation All of the coders and dongles info.
+ * @param config Pointer to all the configuration about times and cooldown.
+ */
+static void	control_burnout(t_organisation org, t_config *config)
+{
+	int	i;
+	int	flag;
+	int	total;
+
+	flag = 0;
+	while (flag == 0)
+	{
+		usleep(500);
+		total = 0;
+		revision_burnout(org, config, &total, &flag);
+		if (total == config->number_of_coders)
+		{
+			i = 0;
+			pthread_mutex_lock(org.sensitive);
+			while (i < config->number_of_coders)
+				org.coders[i++].kill = 1;
+			printf("All coders complete the required compiles. Well done!\n");
+			pthread_mutex_unlock(org.sensitive);
+			flag = 1;
+		}
+	}
+}
+
+void	launch(t_organisation *organisation, t_config *config)
+{
+	int	cont;
+
+	pthread_mutex_lock(organisation->sensitive);
+	cont = 0;
+	while (cont < config->number_of_coders)
+	{
+		pthread_create(organisation->coders[cont].coder, NULL,
+			&loop, &organisation->coders[cont]);
+		++cont;
+	}
+	organisation->ref_time = ft_time();
+	cont = 0;
+	while (cont < config->number_of_coders)
+	{
+		organisation->coders[cont].last_compile = ft_time();
+		organisation->dongles[cont++].last_use = ft_time();
+	}
+	pthread_mutex_unlock(organisation->sensitive);
+	control_burnout(*organisation, config);
+	cont = 0;
+	while (cont < config->number_of_coders)
+		pthread_join(organisation->coders[cont++].coder[0], NULL);
+}
