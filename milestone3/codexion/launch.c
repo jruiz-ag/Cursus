@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/09 13:59:39 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:09:09 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,17 @@ static int	make_compilation(t_organisation *org, t_coders *coder, int id)
 	ft_fifo(1, id, org);
 	config = (t_config *)org->config;
 	idx_dongles(org, id, &d1, &d2);
-	printf("%d %d is compiling\n", ft_time() - org->ref_time, id + 1);
+	printf("%ld %d is compiling\n", ft_time() - org->ref_time, id + 1);
 	coder->last_compile = ft_time();
 	pthread_mutex_unlock(org->sensitive);
 	usleep(config->time_to_compile * 1000);
-	pthread_mutex_unlock(org->dongles[d1].dongle);
-	pthread_mutex_unlock(org->dongles[d2].dongle);
 	pthread_mutex_lock(org->sensitive);
+	org->dongles[d1].last_use = ft_time();
+	pthread_mutex_unlock(org->dongles[d1].dongle);
+	org->dongles[d1].in_use = 0;
+	org->dongles[d2].last_use = ft_time();
+	pthread_mutex_unlock(org->dongles[d2].dongle);
+	org->dongles[d2].in_use = 0;
 	if (coder->kill == 1)
 		return (-1);
 	return (0);
@@ -38,7 +42,7 @@ static int	make_debugging(t_organisation *org, t_coders *coder, int id)
 	t_config	*config;
 
 	config = (t_config *)org->config;
-	printf("%d %d is debugging\n", ft_time() - org->ref_time, id + 1);
+	printf("%ld %d is debugging\n", ft_time() - org->ref_time, id + 1);
 	pthread_mutex_unlock(org->sensitive);
 	usleep(config->time_to_debug * 1000);
 	pthread_mutex_lock(org->sensitive);
@@ -52,7 +56,7 @@ static void	make_refactoring(t_organisation *org, t_coders *coder, int id)
 	t_config	*config;
 
 	config = (t_config *)org->config;
-	printf("%d %d is refactoring\n", ft_time() - org->ref_time, id + 1);
+	printf("%ld %d is refactoring\n", ft_time() - org->ref_time, id + 1);
 	pthread_mutex_unlock(org->sensitive);
 	usleep(config->time_to_refactor * 1000);
 	pthread_mutex_lock(org->sensitive);

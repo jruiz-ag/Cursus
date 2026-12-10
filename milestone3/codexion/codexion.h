@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/09 13:53:36 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:15:33 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct e_coders
 {
 	pthread_t		*coder;
 	int				compiles_left;
-	int				last_compile;
+	long			last_compile;
 	int				id;
 	void			*org;
 	void			*config;
@@ -59,7 +59,7 @@ typedef struct e_dongles
 {
 	pthread_mutex_t	*dongle;
 	pthread_cond_t	*cond;
-	int				last_use;
+	long			last_use;
 	int				in_use;
 }	t_dongles;
 
@@ -72,7 +72,7 @@ typedef struct e_organization
 	t_coders		*coders;
 	t_dongles		*dongles;
 	t_config		*config;
-	int				ref_time;
+	long			ref_time;
 	pthread_mutex_t	*sensitive;
 	int				*heap;
 }	t_organisation;
@@ -108,9 +108,9 @@ int				ft_error(int type);
 
 /**
  * @brief Calculates the amount of miliseconds from creation of Unix.
- * @return An integer which act as miliseconds.
+ * @return A long number which act as miliseconds.
  */
-int				ft_time(void);
+long			ft_time(void);
 
 /**
  * @brief Launch each thread to perform its loop.
@@ -194,10 +194,10 @@ void			idx_dongles( t_organisation *org, int id, int *d1, int *d2);
 
 int				safe_exit(t_organisation *org, int id, int d1, int d2);
 
-void			wait_loop(pthread_mutex_t *sensitive);
-
 int				take_dongle(t_organisation *org, int id, int d1, int d2);
 
 int				is_alive(t_coders *coder, t_organisation *org);
+
+void			dongle_wait(pthread_mutex_t *sensitive);
 
 #endif

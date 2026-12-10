@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:42:20 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 10:14:59 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:41:11 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,10 @@ static void	ft_assign(t_coders *info_coder, t_dongles *info_dongle,
 	info_coder->id = cont;
 	info_coder->kill = 0;
 	info_coder->compiles_left = creation.config.number_of_compiles_required;
+	info_dongle->last_use = -1;
+	info_dongle->in_use = 0;
 	info_dongle->dongle = &creation.dongles[cont];
 	info_dongle->cond = &creation.cond[cont];
-	info_dongle->in_use = 0;
 }
 
 int	ft_creation(t_organisation *org, t_config *config)

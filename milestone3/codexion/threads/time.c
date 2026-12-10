@@ -6,13 +6,13 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:48:01 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/09 13:42:47 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:15:21 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-int	ft_time(void)
+long	ft_time(void)
 {
 	struct timeval	tv;
 
@@ -56,4 +56,11 @@ void	idx_dongles(t_organisation *org, int id, int *d1, int *d2)
 		*d1 = *d2;
 		*d2 = temp;
 	}
+}
+
+void	dongle_wait(pthread_mutex_t *sensitive)
+{
+	pthread_mutex_unlock(sensitive);
+	usleep(500);
+	pthread_mutex_lock(sensitive);
 }

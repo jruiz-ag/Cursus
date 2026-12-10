@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:26:39 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/09 13:59:51 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 21:27:26 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,36 @@ int	safe_exit(t_organisation *org, int id, int d1, int d2)
 	return (-1);
 }
 
-void	wait_loop(pthread_mutex_t *sensitive)
+static void	wait_loop(int id, t_organisation *org, int d1,
+	int (*func)(int, int, t_organisation *))
 {
-	pthread_mutex_unlock(sensitive);
-	usleep(500);
-	pthread_mutex_lock(sensitive);
+	pthread_mutex_t	*sensitive;
+	t_dongles		*dongle;
+	t_coders		*coder;
+	t_config		*config;
+	int				cdown;
+
+	sensitive = org->sensitive;
+	dongle = &org->dongles[d1];
+	coder = &org->coders[id];
+	config = (t_config *)org->config;
+	cdown = config->dongle_cooldown;
+	while (((org->dongles[d1].in_use) && (coder->kill == 0))
+		|| ((func(id, d1, org)) && (coder->kill == 0)))
+		dongle_wait(sensitive);
+	while ((dongle->last_use != -1) && (dongle->last_use + cdown) > ft_time())
+	{
+		dongle_wait(sensitive);
+		if (coder->kill == 1)
+			return ;
+	}
+}
+
+static void	dongle_assign(t_coders **coder, int id,
+	t_config **config, t_organisation *org)
+{
+	*config = (t_config *)org->config;
+	*coder = &org->coders[id];
 }
 
 int	take_dongle(t_organisation *org, int id, int d1, int d2)
@@ -45,8 +70,7 @@ int	take_dongle(t_organisation *org, int id, int d1, int d2)
 	t_config	*config;
 	int			(*func)(int, int, t_organisation *);
 
-	config = (t_config *)org->config;
-	coder = &org->coders[id];
+	dongle_assign(&coder, id, &config, org);
 	pthread_mutex_lock(org->sensitive);
 	if (config->scheduler == 1)
 		func = is_after_edf;
@@ -56,14 +80,14 @@ int	take_dongle(t_organisation *org, int id, int d1, int d2)
 		if (d2 == -1)
 			ft_fifo(0, id, org);
 	}
-	while ((func(id, d1, org)) && (coder->kill == 0))
-		wait_loop(org->sensitive);
+	wait_loop(id, org, d1, func);
+	org->dongles[d1].in_use = 1;
 	pthread_mutex_unlock(org->sensitive);
 	pthread_mutex_lock(org->dongles[d1].dongle);
 	pthread_mutex_lock(org->sensitive);
 	if (coder->kill == 1)
 		return (safe_exit(org, id, d1, d2));
-	printf("%d %d has taken a dongle\n", ft_time() - org->ref_time, id + 1);
+	printf("%ld %d has taken a dongle\n", ft_time() - org->ref_time, id + 1);
 	pthread_mutex_unlock(org->sensitive);
 	return (0);
 }

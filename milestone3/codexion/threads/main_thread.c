@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 13:15:36 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:37:21 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	revision_burnout(t_organisation org, t_config *config,
 		if (((ft_time() - coder->last_compile) > config->time_to_burnout)
 			&& (coder->compiles_left != 0))
 		{
-			printf("%d %d burned out\n", ft_time() - org.ref_time, cont + 1);
+			printf("%ld %d burned out\n", ft_time() - org.ref_time, cont + 1);
 			i = 0;
 			while (i < config->number_of_coders)
 				org.coders[i++].kill = 1;
@@ -94,10 +94,7 @@ void	launch(t_organisation *organisation, t_config *config)
 	organisation->ref_time = ft_time();
 	cont = 0;
 	while (cont < config->number_of_coders)
-	{
-		organisation->coders[cont].last_compile = ft_time();
-		organisation->dongles[cont++].last_use = ft_time();
-	}
+		organisation->coders[cont++].last_compile = ft_time();
 	pthread_mutex_unlock(organisation->sensitive);
 	control_burnout(*organisation, config);
 	cont = 0;
