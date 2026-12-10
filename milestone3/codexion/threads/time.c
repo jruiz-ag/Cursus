@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:48:01 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 13:17:07 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:42:47 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,20 @@ struct timespec	ft_set_timeout(int wait_ms)
 		ts.tv_nsec %= 1000000000;
 	}
 	return (ts);
+}
+
+void	idx_dongles(t_organisation *org, int id, int *d1, int *d2)
+{
+	t_config	*config;
+	int			temp;
+
+	config = (t_config *)org->config;
+	*d1 = (id) % config->number_of_coders;
+	*d2 = (id + 1) % config->number_of_coders;
+	if (*d1 > *d2)
+	{
+		temp = *d1;
+		*d1 = *d2;
+		*d2 = temp;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 12:26:45 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 12:45:21 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:34:21 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	ft_fifo(int type, int id, t_organisation *org)
 	{
 		if (org->heap[cont] == id)
 		{
-			while ((org->heap[cont] == id) && (cont < (n_coders - 1)))
+			while (cont < (n_coders - 1))
 			{
 				org->heap[cont] = org->heap[cont + 1];
 				++cont;

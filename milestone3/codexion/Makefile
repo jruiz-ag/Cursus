@@ -6,7 +6,7 @@
 #    By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/19 19:26:12 by jruiz-ag          #+#    #+#              #
-#    Updated: 2026/12/04 13:21:20 by jruiz-ag         ###   ########.fr        #
+#    Updated: 2026/12/09 13:48:48 by jruiz-ag         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,9 +15,9 @@ CFLAGS = -g -Wall -Werror -Wextra -pthread
 RM = rm -rf
 
 SRCS = main.c  launch.c scheduler/algorithms.c \
-	   texts/errors.c texts/printer.c texts/parser.c \
+	   texts/errors.c texts/parser.c \
 	   memory/free.c memory/allocation.c \
-	   threads/time.c threads/main_thread.c
+	   threads/time.c threads/main_thread.c threads/aux_thread.c
 OBJ_DIR = obj
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 HEADER = codexion.h
@@ -48,8 +48,8 @@ fclean: clean
 re : clean all
 
 test:
-	valgrind --tool=helgrind ./codexion 8 300 100 100 20 3 9 fifo
+	valgrind -s --tool=helgrind ./codexion 8 300 100 100 20 3 9 fifo
 	@sleep 1
-	valgrind --tool=helgrind ./codexion 1 300 100 100 20 3 9 edf
+	valgrind -s --tool=helgrind ./codexion 1 300 100 100 20 3 9 edf
 	@sleep 1
-	valgrind --tool=helgrind ./codexion 4 900 100 100 20 3 0 edf
+	valgrind -s --tool=helgrind ./codexion 4 900 100 100 20 3 0 edf

@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 13:15:47 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:53:36 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,5 +189,15 @@ int				is_after_edf(int id, int dg, t_organisation *org);
  * @param arg An anonymous pointer of the number of thread received.
  */
 void			*loop(void *arg);
+
+void			idx_dongles( t_organisation *org, int id, int *d1, int *d2);
+
+int				safe_exit(t_organisation *org, int id, int d1, int d2);
+
+void			wait_loop(pthread_mutex_t *sensitive);
+
+int				take_dongle(t_organisation *org, int id, int d1, int d2);
+
+int				is_alive(t_coders *coder, t_organisation *org);
 
 #endif
