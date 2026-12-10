@@ -113,6 +113,21 @@ El Cursus Principal está organizado en anillos donde necesitas aprobar los proy
 
 ---
 
+## 🧵 Milestone 3: Concurrencia y Sincronización
+
+<table>
+  <tr>
+    <td width="350" valign="middle" align="center">
+      <img src="imgs/milestone3/codexion.png" width="330" alt="codexion"/>
+    </td>
+    <td valign="middle">
+      <h3><a href="milestone3/codexion">codexion</a></h3>
+      <p>Introducción a la programación concurrente en C mediante hilos (<code>pthread</code>) y mutex. Gestión de sincronización de recursos compartidos, prevención de condiciones de carrera (<em>data races</em>) y interbloqueos (<em>deadlocks</em>).</p>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## 🛠️ Tecnologías
 * **Lenguaje:** C, Python, Bash
