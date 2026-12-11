@@ -6,48 +6,39 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 12:26:45 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/09 12:34:21 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:43:01 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
 
-void	ft_fifo(int type, int id, t_organisation *org)
+void	ft_add(int type, int id, t_organisation *org, int dongle)
 {
 	int	cont;
-	int	n_coders;
+	int	*heap;
 
-	n_coders = org->config->number_of_coders;
+	heap = org->dongles[dongle].heap;
 	cont = 0;
 	if (type == 0)
 	{
-		while (cont < (n_coders - 1) && org->heap[cont] != -1)
-			++cont;
-		org->heap[cont] = id;
+		if (heap[0] != -1)
+			cont = 1;
+		heap[cont] = id;
 		return ;
 	}
-	while (cont < n_coders)
-	{
-		if (org->heap[cont] == id)
-		{
-			while (cont < (n_coders - 1))
-			{
-				org->heap[cont] = org->heap[cont + 1];
-				++cont;
-			}
-			org->heap[cont] = -1;
-		}
-		++cont;
-	}
+	if (heap[0] == id)
+		heap[0] = heap[1];
+	heap[1] = -1;
 }
 
 int	is_after_fifo(int id, int dg, t_organisation *org)
 {
 	int	to_find;
 	int	cont;
+	int	*heap;
 
-	if (org->config->number_of_coders == 1)
-		return (0);
+	cont = 0;
+	heap = org->dongles[dg].heap;
 	if (dg == id)
 		to_find = id - 1;
 	else
@@ -56,35 +47,35 @@ int	is_after_fifo(int id, int dg, t_organisation *org)
 		to_find += org->config->number_of_coders;
 	else
 		to_find %= org->config->number_of_coders;
-	cont = 0;
-	while (cont < org->config->number_of_coders)
-	{
-		if (org->heap[cont] == to_find)
-			return (1);
-		else if (org->heap[cont] == id)
-			return (0);
-		cont++;
-	}
+	if ((heap[0] == to_find) && (org->config->number_of_coders != 1))
+		return (1);
 	return (0);
 }
 
 int	is_after_edf(int id, int dg, t_organisation *org)
 {
 	int	to_find;
-	int	edf1;
-	int	edf2;
+	int	n_coders;
+	long	edf1;
+	long	edf2;
 
+	n_coders = org->config->number_of_coders;
 	if (dg == id)
 		to_find = id - 1;
 	else
 		to_find = dg;
-	if (to_find == -1)
-		to_find += org->config->number_of_coders;
+	to_find = (to_find + n_coders) % n_coders;
+	if (org->dongles[dg].heap[0] == id)
+		edf1 = 0;
 	else
-		to_find %= org->config->number_of_coders;
-	edf1 = org->coders[id].last_compile;
-	edf2 = org->coders[to_find].last_compile;
-	if (org->coders[to_find].compiles_left == 0)
+		edf1 = 1;
+	if (org->dongles[dg].heap[0] == to_find)
+		edf2 = 0;
+	else if (org->dongles[dg].heap[1] == to_find)
+		edf2 = 1;
+	else
 		return (0);
+	edf1 = org->coders[edf1].last_compile;
+	edf2 = org->coders[edf2].last_compile;
 	return (edf1 > edf2);
 }

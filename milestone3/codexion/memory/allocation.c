@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:42:20 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 20:41:11 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:38:49 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,16 @@
  * @param config The parameters that control the amount of possible coders.
  * @return A list with all of the values as -1.
  */
-static int	*gen_heap(t_config config)
+static int	*gen_heap(t_config *config)
 {
 	int	*heap;
 	int	cont;
 
-	heap = malloc(config.number_of_coders * sizeof(int));
+	heap = malloc(config->number_of_coders * sizeof(int) * 2);
 	if (!heap)
 		return (NULL);
 	cont = 0;
-	while (cont < config.number_of_coders)
+	while (cont < (config->number_of_coders * 2))
 		heap[cont++] = -1;
 	return (heap);
 }
@@ -73,46 +73,57 @@ static int	ft_alloc_in_memory(t_allocator *alloc, t_config conf)
  * @param config Necessary info to control the generation.
  * @return 0 if everything is okey, -1 in case of errors.
  */
-static void	ft_assign(t_coders *info_coder, t_dongles *info_dongle,
-				t_allocator creation, int cont)
+static void	ft_assign(t_allocator *creation, t_config *config, int *cont)
 {
-	pthread_mutex_init(&creation.dongles[cont], NULL);
-	pthread_cond_init(&creation.cond[cont], NULL);
-	info_coder->coder = &creation.coders[cont];
-	info_coder->id = cont;
-	info_coder->kill = 0;
-	info_coder->compiles_left = creation.config.number_of_compiles_required;
-	info_dongle->last_use = -1;
-	info_dongle->in_use = 0;
-	info_dongle->dongle = &creation.dongles[cont];
-	info_dongle->cond = &creation.cond[cont];
+	t_coders	*coder;
+	t_dongles	*dongle;
+
+	*cont = 0;
+	while (*cont < config->number_of_coders)
+	{
+		coder = &creation->info_coders[*cont];
+		dongle = &creation->info_dongles[*cont];
+		pthread_mutex_init(&creation->dongles[*cont], NULL);
+		pthread_cond_init(&creation->cond[*cont], NULL);
+		coder->coder = &creation->coders[*cont];
+		coder->id = *cont;
+		coder->kill = 0;
+		coder->compiles_left = creation->config.number_of_compiles_required;
+		dongle->last_use = -1;
+		dongle->in_use = 0;
+		dongle->dongle = &creation->dongles[*cont];
+		dongle->cond = &creation->cond[*cont];
+		++*cont;
+	}
+	pthread_mutex_init(creation->sensitive, NULL);
+	*cont = 0;
 }
 
 int	ft_creation(t_organisation *org, t_config *config)
 {
 	t_allocator		creation;
 	int				cont;
+	int				*heaps;
 
 	if (ft_alloc_in_memory(&creation, *config) == -1)
 		return (-1);
-	cont = 0;
-	while (cont < config->number_of_coders)
-	{
-		ft_assign(&creation.info_coders[cont], &creation.info_dongles[cont],
-			creation, cont);
-		cont++;
-	}
-	pthread_mutex_init(creation.sensitive, NULL);
+	ft_assign(&creation, config, &cont);
 	*org = (t_organisation){creation.info_coders, creation.info_dongles,
-		config, 0, creation.sensitive, gen_heap(*config)};
-	cont = 0;
+		config, 0, creation.sensitive};
 	while (cont < config->number_of_coders)
 	{
 		org->coders[cont].org = (void *)org;
 		org->coders[cont].config = (void *)config;
 		cont++;
 	}
-	if (!org->heap)
+	cont = 0;
+	heaps = gen_heap(config);
+	if (!heaps)
 		return (-2);
+	while (cont < config->number_of_coders)
+	{
+		org->dongles[cont].heap = &heaps[cont * 2];
+		++cont;
+	}
 	return (0);
 }

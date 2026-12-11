@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 20:37:21 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:31:12 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	revision_burnout(t_organisation org, t_config *config,
 }
 
 /**
- * @brief The main thread keep controlling when the execution finish.
+ * @brief The monitor thread keep controlling when the execution finish.
  * @param organisation All of the coders and dongles info.
  * @param config Pointer to all the configuration about times and cooldown.
  */

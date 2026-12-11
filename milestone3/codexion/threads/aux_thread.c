@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:26:39 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 21:27:26 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:31:11 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,19 @@ int	safe_exit(t_organisation *org, int id, int d1, int d2)
 	config = (t_config *)org->config;
 	if ((config->number_of_coders == 1) && (d2 == -2))
 	{
-		usleep(config->time_to_burnout * 1000);
+		usleep((long)config->time_to_burnout * 1000);
 		pthread_mutex_lock(org->sensitive);
 	}
-	if (config->scheduler == 0)
-		ft_fifo(1, id, org);
 	if (d1 != -1)
+	{
+		ft_add(1, id, org, d1);
 		pthread_mutex_unlock(org->dongles[d1].dongle);
+	}
 	if ((d2 != -1) && (config->number_of_coders > 1))
+	{
+		ft_add(1, id, org, d2);
 		pthread_mutex_unlock(org->dongles[d2].dongle);
+	}
 	pthread_mutex_unlock(org->sensitive);
 	return (-1);
 }
@@ -75,11 +79,8 @@ int	take_dongle(t_organisation *org, int id, int d1, int d2)
 	if (config->scheduler == 1)
 		func = is_after_edf;
 	else
-	{
 		func = is_after_fifo;
-		if (d2 == -1)
-			ft_fifo(0, id, org);
-	}
+	ft_add(0, id, org, d1);
 	wait_loop(id, org, d1, func);
 	org->dongles[d1].in_use = 1;
 	pthread_mutex_unlock(org->sensitive);

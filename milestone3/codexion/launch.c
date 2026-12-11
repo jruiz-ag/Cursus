@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 21:09:09 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:46:49 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,14 @@ static int	make_compilation(t_organisation *org, t_coders *coder, int id)
 	int			d1;
 	int			d2;
 
-	ft_fifo(1, id, org);
 	config = (t_config *)org->config;
 	idx_dongles(org, id, &d1, &d2);
+	ft_add(1, id, org, d1);
+	ft_add(1, id, org, d2);
 	printf("%ld %d is compiling\n", ft_time() - org->ref_time, id + 1);
 	coder->last_compile = ft_time();
 	pthread_mutex_unlock(org->sensitive);
-	usleep(config->time_to_compile * 1000);
+	usleep((long)config->time_to_compile * 1000);
 	pthread_mutex_lock(org->sensitive);
 	org->dongles[d1].last_use = ft_time();
 	pthread_mutex_unlock(org->dongles[d1].dongle);
@@ -44,7 +45,7 @@ static int	make_debugging(t_organisation *org, t_coders *coder, int id)
 	config = (t_config *)org->config;
 	printf("%ld %d is debugging\n", ft_time() - org->ref_time, id + 1);
 	pthread_mutex_unlock(org->sensitive);
-	usleep(config->time_to_debug * 1000);
+	usleep((long)config->time_to_debug * 1000);
 	pthread_mutex_lock(org->sensitive);
 	if (coder->kill == 1)
 		return (-1);
@@ -58,7 +59,7 @@ static void	make_refactoring(t_organisation *org, t_coders *coder, int id)
 	config = (t_config *)org->config;
 	printf("%ld %d is refactoring\n", ft_time() - org->ref_time, id + 1);
 	pthread_mutex_unlock(org->sensitive);
-	usleep(config->time_to_refactor * 1000);
+	usleep((long)config->time_to_refactor * 1000);
 	pthread_mutex_lock(org->sensitive);
 	--coder->compiles_left;
 	pthread_mutex_unlock(org->sensitive);
@@ -86,7 +87,7 @@ void	*loop(void *arg)
 	{
 		if (take_dongle(org, id, d1, -1) == -1)
 			return (NULL);
-		if (((t_config *)org->config)->number_of_coders == 1)
+		if (org->config->number_of_coders == 1)
 			return (safe_exit(org, id, d1, -2), NULL);
 		if (take_dongle(org, id, d2, d1) == -1)
 			return (NULL);

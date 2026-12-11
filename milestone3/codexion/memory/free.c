@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:39:38 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 09:23:09 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 17:15:07 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ void	ft_free(t_organisation *organisation, t_config *config)
 	}
 	pthread_mutex_destroy(organisation->sensitive);
 	free(organisation->sensitive);
-	free(organisation->heap);
 	free(organisation->coders[0].coder);
 	free(organisation->coders);
 	free(organisation->dongles[0].dongle);
 	free(organisation->dongles[0].cond);
+	free(organisation->dongles[0].heap);
 	free(organisation->dongles);
 }
 

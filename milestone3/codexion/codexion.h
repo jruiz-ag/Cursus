@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 21:15:33 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:05:23 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ typedef struct e_dongles
 	pthread_cond_t	*cond;
 	long			last_use;
 	int				in_use;
+	int				*heap;
 }	t_dongles;
 
 /**
@@ -74,7 +75,6 @@ typedef struct e_organization
 	t_config		*config;
 	long			ref_time;
 	pthread_mutex_t	*sensitive;
-	int				*heap;
 }	t_organisation;
 
 /**
@@ -161,8 +161,9 @@ void			printer(pthread_mutex_t *sensitive, int type, int id, int ms);
  * @param type Depends on the type of operation insert or remove.
  * @param id Which coder are we threating.
  * @param org Pointer to the whole information where the heap is contained.
+ * @param dongle The dongle which they want to be allocated in his heap.
  */
-void			ft_fifo(int type, int id, t_organisation *org);
+void			ft_add(int type, int id, t_organisation *org, int dongle);
 
 /**
  * @brief Control if a coder is after his mate with the dongle they shared
