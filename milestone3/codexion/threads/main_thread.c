@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/11 17:31:12 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:16:01 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,6 @@ static void	control_burnout(t_organisation org, t_config *config)
 			pthread_mutex_lock(org.sensitive);
 			while (i < config->number_of_coders)
 				org.coders[i++].kill = 1;
-			printf("All coders complete the required compiles. Well done!\n");
 			pthread_mutex_unlock(org.sensitive);
 			flag = 1;
 		}
