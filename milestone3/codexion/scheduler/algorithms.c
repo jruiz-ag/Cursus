@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 12:26:45 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/15 17:26:46 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:08:59 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,21 @@ int	is_after_fifo(int id, int dg, t_organisation *org)
 	return (0);
 }
 
+static int	first_wave_wait(t_coders *c1, t_coders *c2, t_organisation *org)
+{
+	if (ft_time() - org->ref_time >= 5)
+		return (0);
+	if ((c1->id % 2) != (c2->id % 2))
+		return (c1->id % 2 == 1);
+	return (c1->id > c2->id);
+}
+
 int	is_after_edf(int id, int dg, t_organisation *org)
 {
-	int		to_find;
-	int		n_coders;
-	long	edf1;
-	long	edf2;
+	int			to_find;
+	int			n_coders;
+	t_coders	*coder_1;
+	t_coders	*coder_2;
 
 	n_coders = org->config->number_of_coders;
 	if (dg == id)
@@ -63,17 +72,14 @@ int	is_after_edf(int id, int dg, t_organisation *org)
 	else
 		to_find = dg;
 	to_find = (to_find + n_coders) % n_coders;
-	if (org->dongles[dg].heap[0] == id)
-		edf1 = 0;
-	else
-		edf1 = 1;
-	if (org->dongles[dg].heap[0] == to_find)
-		edf2 = 0;
-	else if (org->dongles[dg].heap[1] == to_find)
-		edf2 = 1;
-	else
+	coder_1 = &org->coders[id];
+	coder_2 = &org->coders[to_find];
+	if (first_wave_wait(coder_1, coder_2, org))
+		return (1);
+	if (!(org->dongles[dg].heap[0] == to_find
+			|| org->dongles[dg].heap[1] == to_find))
 		return (0);
-	edf1 = org->coders[edf1].last_compile;
-	edf2 = org->coders[edf2].last_compile;
-	return (edf1 > edf2);
+	if (coder_1->last_compile == coder_2->last_compile)
+		return (coder_1->compiles_left < coder_2->compiles_left);
+	return (coder_1->last_compile > coder_2->last_compile);
 }

@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:26:39 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/15 17:26:34 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:02:26 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,19 +61,11 @@ static int	is_my_turn(int id, t_organisation *org, int d1, int d2)
 	return (1);
 }
 
-static void	dongle_assign(t_coders **coder, int id,
-	t_config **config, t_organisation *org)
-{
-	*config = (t_config *)org->config;
-	*coder = &org->coders[id];
-}
-
 int	take_dongles(t_organisation *org, int id, int d1, int d2)
 {
 	t_coders	*coder;
-	t_config	*config;
 
-	dongle_assign(&coder, id, &config, org);
+	coder = &org->coders[id];
 	pthread_mutex_lock(org->sensitive);
 	ft_add(0, id, org, d1);
 	ft_add(0, id, org, d2);
