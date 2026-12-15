@@ -6,7 +6,7 @@
 #    By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/19 19:26:12 by jruiz-ag          #+#    #+#              #
-#    Updated: 2026/12/11 17:44:30 by jruiz-ag         ###   ########.fr        #
+#    Updated: 2026/12/15 17:10:10 by jruiz-ag         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,10 +14,11 @@ CC = cc
 CFLAGS = -g -Wall -Werror -Wextra -pthread
 RM = rm -rf
 
-SRCS = main.c  launch.c scheduler/algorithms.c \
+SRCS = main.c scheduler/algorithms.c \
 	   texts/errors.c texts/parser.c \
 	   memory/free.c memory/allocation.c \
-	   threads/time.c threads/main_thread.c threads/aux_thread.c
+	   threads/time.c threads/main_thread.c \
+	   threads/thread.c threads/aux_thread.c
 OBJ_DIR = obj
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 HEADER = codexion.h

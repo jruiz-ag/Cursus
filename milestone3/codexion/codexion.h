@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/11 18:05:23 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:56:24 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -195,7 +195,7 @@ void			idx_dongles( t_organisation *org, int id, int *d1, int *d2);
 
 int				safe_exit(t_organisation *org, int id, int d1, int d2);
 
-int				take_dongle(t_organisation *org, int id, int d1, int d2);
+int				take_dongles(t_organisation *org, int id, int d1, int d2);
 
 int				is_alive(t_coders *coder, t_organisation *org);
 

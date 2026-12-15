@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 12:26:45 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/11 18:43:01 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:26:46 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,8 @@ void	ft_add(int type, int id, t_organisation *org, int dongle)
 int	is_after_fifo(int id, int dg, t_organisation *org)
 {
 	int	to_find;
-	int	cont;
 	int	*heap;
 
-	cont = 0;
 	heap = org->dongles[dg].heap;
 	if (dg == id)
 		to_find = id - 1;
@@ -54,8 +52,8 @@ int	is_after_fifo(int id, int dg, t_organisation *org)
 
 int	is_after_edf(int id, int dg, t_organisation *org)
 {
-	int	to_find;
-	int	n_coders;
+	int		to_find;
+	int		n_coders;
 	long	edf1;
 	long	edf2;
 
