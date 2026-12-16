@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:42:20 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 02:27:26 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:05:39 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	valid_alloc(t_allocator *alloc)
 		return (0);
 	if (!(alloc->coders && alloc->dongles))
 		return (0);
-	if (!(alloc->cond && alloc->sensitive && alloc->timeout))
+	if (!(alloc->cond && alloc->sensitive))
 		return (0);
 	return (1);
 }
@@ -62,7 +62,6 @@ static int	ft_alloc_in_memory(t_allocator *alloc, t_config conf)
 	alloc->cond = malloc(sizeof(pthread_cond_t) * conf.number_of_coders);
 	alloc->sensitive = malloc(sizeof(pthread_mutex_t));
 	alloc->config = conf;
-	alloc->timeout = malloc(sizeof(pthread_cond_t));
 	if (!(valid_alloc(alloc)))
 		return (ft_clear(alloc));
 	return (0);
@@ -97,7 +96,6 @@ static void	ft_assign(t_allocator *creation, t_config *config, int *cont)
 		++*cont;
 	}
 	pthread_mutex_init(creation->sensitive, NULL);
-	pthread_cond_init(creation->timeout, NULL);
 	*cont = 0;
 }
 
@@ -111,7 +109,7 @@ int	ft_creation(t_organisation *org, t_config *config)
 		return (-1);
 	ft_assign(&creation, config, &cont);
 	*org = (t_organisation){creation.info_coders, creation.info_dongles,
-		config, 0, creation.sensitive, creation.timeout};
+		config, 0, creation.sensitive};
 	while (cont < config->number_of_coders)
 	{
 		org->coders[cont].org = (void *)org;

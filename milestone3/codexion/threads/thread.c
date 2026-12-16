@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 02:09:04 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:48:58 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	unique_coder(t_organisation *org, t_coders *coder)
 	pthread_mutex_lock(sensitive);
 	printf("%ld 1 has taken a dongle\n", ft_time() - org->ref_time);
 	while (coder->kill != 1)
-		dongle_wait(org, 0, 0, 0);
+		dongle_wait(org, 0);
 	pthread_mutex_unlock(sensitive);
 }
 

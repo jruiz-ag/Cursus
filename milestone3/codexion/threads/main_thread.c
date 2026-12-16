@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 02:29:23 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:19:04 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,40 @@ static void	revision_burnout(t_organisation org, t_config *config,
 	}
 }
 
+static void	revision_cooldowns(t_organisation *org)
+{
+	int			cont;
+	int			cooldown;
+	long		last_ref;
+	int			n;
+
+	n = ((t_config *)org->config)->number_of_coders;
+	cooldown = ((t_config *)org->config)->dongle_cooldown;
+	cont = 0;
+	while (cont < n)
+	{
+		pthread_mutex_lock(org->sensitive);
+		last_ref = org->dongles[cont].last_use;
+		if (!(org->dongles[cont].in_use))
+		{
+			if ((last_ref != -1) && (last_ref + cooldown) < ft_time())
+			{
+				pthread_cond_broadcast(org->dongles[cont].cond);
+				pthread_cond_broadcast(org->dongles[(cont - 1 + n) % n].cond);
+				org->dongles[cont].last_use = -1;
+			}
+		}
+		pthread_mutex_unlock(org->sensitive);
+		cont++;
+	}
+}
+
 /**
  * @brief The monitor thread keep controlling when the execution finish.
  * @param organisation All of the coders and dongles info.
  * @param config Pointer to all the configuration about times and cooldown.
  */
-static void	control_burnout(t_organisation org, t_config *config)
+static void	control_burnout(t_organisation *org, t_config *config)
 {
 	int	i;
 	int	flag;
@@ -74,14 +102,15 @@ static void	control_burnout(t_organisation org, t_config *config)
 	{
 		usleep(500);
 		total = 0;
-		revision_burnout(org, config, &total, &flag);
+		revision_cooldowns(org);
+		revision_burnout(*org, config, &total, &flag);
 		if (total == config->number_of_coders)
 		{
 			i = 0;
-			pthread_mutex_lock(org.sensitive);
+			pthread_mutex_lock(org->sensitive);
 			while (i < config->number_of_coders)
-				org.coders[i++].kill = 1;
-			pthread_mutex_unlock(org.sensitive);
+				org->coders[i++].kill = 1;
+			pthread_mutex_unlock(org->sensitive);
 			flag = 1;
 		}
 	}
@@ -104,7 +133,7 @@ void	launch(t_organisation *organisation, t_config *config)
 	while (cont < config->number_of_coders)
 		organisation->coders[cont++].last_compile = ft_time();
 	pthread_mutex_unlock(organisation->sensitive);
-	control_burnout(*organisation, config);
+	control_burnout(organisation, config);
 	cont = 0;
 	while (cont < config->number_of_coders)
 		pthread_join(organisation->coders[cont++].coder[0], NULL);

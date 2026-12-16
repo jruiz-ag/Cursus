@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:26:39 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 02:26:15 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:49:10 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	take_dongles(t_organisation *org, int id, int d1, int d2)
 	ft_add(0, id, org, d1);
 	ft_add(0, id, org, d2);
 	while (!(is_my_turn(id, org, d1, d2)) && coder->kill != 1)
-		dongle_wait(org, id, d1, d2);
+		dongle_wait(org, id);
 	if (coder->kill == 1)
 		return (safe_exit(org, id, -1, -1));
 	org->dongles[d1].in_use = 1;
