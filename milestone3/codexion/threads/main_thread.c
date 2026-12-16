@@ -6,11 +6,23 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/15 18:16:01 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:15:43 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../codexion.h"
+
+static void	send_signal(t_organisation org, t_config *config)
+{
+	int	cont;
+
+	cont = 0;
+	while (cont < config->number_of_coders)
+	{
+		pthread_cond_broadcast(org.dongles[cont].cond);
+		org.coders[cont++].kill = 1;
+	}
+}
 
 /**
  * @brief Revise if any coder has reached its possible limit to compile.
@@ -23,7 +35,6 @@ static void	revision_burnout(t_organisation org, t_config *config,
 							int *total, int *flag)
 {
 	int			cont;
-	int			i;
 	t_coders	*coder;
 
 	cont = 0;
@@ -35,9 +46,7 @@ static void	revision_burnout(t_organisation org, t_config *config,
 			&& (coder->compiles_left != 0))
 		{
 			printf("%ld %d burned out\n", ft_time() - org.ref_time, cont + 1);
-			i = 0;
-			while (i < config->number_of_coders)
-				org.coders[i++].kill = 1;
+			send_signal(org, config);
 			*flag = 1;
 			pthread_mutex_unlock(org.sensitive);
 			break ;

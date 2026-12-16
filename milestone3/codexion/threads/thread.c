@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/15 18:00:42 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:56:12 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,11 @@ static int	make_compilation(t_organisation *org, t_coders *coder, int id)
 	pthread_mutex_lock(org->sensitive);
 	org->dongles[d1].last_use = ft_time();
 	pthread_mutex_unlock(org->dongles[d1].dongle);
+	pthread_cond_broadcast(org->dongles[d1].cond);
 	org->dongles[d1].in_use = 0;
 	org->dongles[d2].last_use = ft_time();
 	pthread_mutex_unlock(org->dongles[d2].dongle);
+	pthread_cond_broadcast(org->dongles[d2].cond);
 	org->dongles[d2].in_use = 0;
 	if (coder->kill == 1)
 		return (-1);
@@ -74,7 +76,7 @@ static void	unique_coder(t_organisation *org, t_coders *coder)
 	pthread_mutex_lock(sensitive);
 	printf("%ld 1 has taken a dongle\n", ft_time() - org->ref_time);
 	while (coder->kill != 1)
-		dongle_wait(sensitive);
+		dongle_wait(org, 0, 0);
 	pthread_mutex_unlock(sensitive);
 }
 

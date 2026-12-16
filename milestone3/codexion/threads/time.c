@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:48:01 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/10 21:15:21 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:13:24 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ long	ft_time(void)
 	return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
 }
 
-struct timespec	ft_set_timeout(int wait_ms)
+struct timespec	ft_set_timeout(long wait_ms)
 {
 	struct timeval	tv;
 	struct timespec	ts;
@@ -58,9 +58,46 @@ void	idx_dongles(t_organisation *org, int id, int *d1, int *d2)
 	}
 }
 
-void	dongle_wait(pthread_mutex_t *sensitive)
+long	higher_timeout(t_organisation *org, int d1, int d2)
 {
-	pthread_mutex_unlock(sensitive);
-	usleep(500);
-	pthread_mutex_lock(sensitive);
+	long		t1;
+	long		t2;
+	t_config	*config;
+
+	config = (t_config *)org->config;
+	if (org->dongles[d1].last_use == -1 || org->dongles[d2].last_use == -1)
+		return (1);
+	t1 = org->dongles[d1].last_use + config->dongle_cooldown;
+	t2 = org->dongles[d2].last_use + config->dongle_cooldown;
+	if (t1 <= 0 || t2 <= 0)
+		return (1);
+	if (t1 > t2)
+		return (t1 - ft_time());
+	return (t2 - ft_time());
+}
+
+void	dongle_wait(t_organisation *org, int d1, int d2)
+{
+	pthread_mutex_t	*sensitive;
+	pthread_cond_t	*cond;
+	struct timespec	ts;
+	int				selected;
+
+	selected = -1;
+	if (org->dongles[d1].in_use)
+		selected = d1;
+	else if (org->dongles[d2].in_use)
+		selected = d2;
+	sensitive = org->sensitive;
+	if (selected == -1)
+		cond = org->dongles[d1].cond;
+	else
+		cond = org->dongles[selected].cond;
+	if (selected != -1)
+		pthread_cond_wait(cond, sensitive);
+	else
+	{
+		ts = ft_set_timeout(higher_timeout(org, d1, d2));
+		pthread_cond_timedwait(cond, sensitive, &ts);
+	}
 }

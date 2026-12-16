@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/15 16:56:24 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 01:08:42 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,10 @@ typedef struct e_coders
 typedef struct e_dongles
 {
 	pthread_mutex_t	*dongle;
-	pthread_cond_t	*cond;
 	long			last_use;
 	int				in_use;
 	int				*heap;
+	pthread_cond_t	*cond;
 }	t_dongles;
 
 /**
@@ -124,7 +124,7 @@ void			launch(t_organisation *organisation, t_config *config);
  * @param wait_ms How many ms is going to be stablished a timeout.
  * @return struct timespect with the limit of the timeout.
  */
-struct timespec	ft_set_timeout(int wait_ms);
+struct timespec	ft_set_timeout(long wait_ms);
 
 /**
  * @brief Correctly freed all of the allocated memory.
@@ -199,6 +199,6 @@ int				take_dongles(t_organisation *org, int id, int d1, int d2);
 
 int				is_alive(t_coders *coder, t_organisation *org);
 
-void			dongle_wait(pthread_mutex_t *sensitive);
+void			dongle_wait(t_organisation *org, int d1, int d2);
 
 #endif
