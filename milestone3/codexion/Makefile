@@ -6,7 +6,7 @@
 #    By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/19 19:26:12 by jruiz-ag          #+#    #+#              #
-#    Updated: 2026/12/16 00:43:17 by jruiz-ag         ###   ########.fr        #
+#    Updated: 2026/12/16 02:10:07 by jruiz-ag         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ SRCS = main.c scheduler/algorithms.c \
 	   texts/errors.c texts/parser.c \
 	   memory/free.c memory/allocation.c \
 	   threads/time.c threads/main_thread.c \
-	   threads/thread.c threads/aux_thread.c
+	   threads/thread.c threads/aux_thread.c threads/aux_funcs.c
 OBJ_DIR = obj
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 HEADER = codexion.h
@@ -49,8 +49,4 @@ fclean: clean
 re : clean all
 
 test:
-	valgrind -s --tool=helgrind ./codexion 5 350 100 20 20 10 10 edf
-	@sleep 1
-	valgrind -s --tool=helgrind ./codexion 3 315 80 30 30 8 20 edf
-	@sleep 1
 	valgrind -s --tool=helgrind ./codexion 50 270 100 50 50 5 20 edf

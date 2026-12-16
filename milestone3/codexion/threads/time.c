@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:48:01 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 01:13:24 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 02:37:02 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,46 +58,45 @@ void	idx_dongles(t_organisation *org, int id, int *d1, int *d2)
 	}
 }
 
-long	higher_timeout(t_organisation *org, int d1, int d2)
+static long	higher_timeout(t_organisation *org, int d1, int d2)
 {
 	long		t1;
 	long		t2;
+	long		now;
 	t_config	*config;
 
+	now = ft_time();
 	config = (t_config *)org->config;
-	if (org->dongles[d1].last_use == -1 || org->dongles[d2].last_use == -1)
+	if (org->dongles[d1].last_use == -1 && org->dongles[d2].last_use == -1)
 		return (1);
 	t1 = org->dongles[d1].last_use + config->dongle_cooldown;
 	t2 = org->dongles[d2].last_use + config->dongle_cooldown;
-	if (t1 <= 0 || t2 <= 0)
+	if ((t1 - now) <= 0 && (t2 - now) <= 0)
 		return (1);
 	if (t1 > t2)
-		return (t1 - ft_time());
-	return (t2 - ft_time());
+		return (t1 - now);
+	return (t2 - now);
 }
 
-void	dongle_wait(t_organisation *org, int d1, int d2)
+void	dongle_wait(t_organisation *org, int id, int d1, int d2)
 {
 	pthread_mutex_t	*sensitive;
 	pthread_cond_t	*cond;
 	struct timespec	ts;
-	int				selected;
+	int				is_waiting;
 
-	selected = -1;
+	is_waiting = 0;
 	if (org->dongles[d1].in_use)
-		selected = d1;
+		is_waiting = 1;
 	else if (org->dongles[d2].in_use)
-		selected = d2;
+		is_waiting = 1;
 	sensitive = org->sensitive;
-	if (selected == -1)
-		cond = org->dongles[d1].cond;
-	else
-		cond = org->dongles[selected].cond;
-	if (selected != -1)
+	cond = org->dongles[id].cond;
+	if (is_waiting || ((d1 == 0) && (d2 == 0)))
 		pthread_cond_wait(cond, sensitive);
 	else
 	{
 		ts = ft_set_timeout(higher_timeout(org, d1, d2));
-		pthread_cond_timedwait(cond, sensitive, &ts);
+		pthread_cond_timedwait(org->timeout, sensitive, &ts);
 	}
 }

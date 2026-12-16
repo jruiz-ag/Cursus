@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 18:41:36 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/16 01:08:42 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/16 02:23:06 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ typedef struct e_organization
 	t_config		*config;
 	long			ref_time;
 	pthread_mutex_t	*sensitive;
+	pthread_cond_t	*timeout;
 }	t_organisation;
 
 /**
@@ -89,6 +90,7 @@ typedef struct e_allocator
 	pthread_mutex_t	*dongles;
 	pthread_cond_t	*cond;
 	pthread_mutex_t	*sensitive;
+	pthread_cond_t	*timeout;
 	t_config		config;
 }	t_allocator;
 
@@ -199,6 +201,8 @@ int				take_dongles(t_organisation *org, int id, int d1, int d2);
 
 int				is_alive(t_coders *coder, t_organisation *org);
 
-void			dongle_wait(t_organisation *org, int d1, int d2);
+void			dongle_wait(t_organisation *org, int id, int d1, int d2);
+
+void			actualise(t_organisation *org, int id, int n);
 
 #endif
