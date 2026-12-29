@@ -6,7 +6,7 @@
 #    By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/19 19:26:12 by jruiz-ag          #+#    #+#              #
-#    Updated: 2026/12/16 02:10:07 by jruiz-ag         ###   ########.fr        #
+#    Updated: 2026/12/29 17:17:21 by jruiz-ag         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,14 +14,17 @@ CC = cc
 CFLAGS = -g -Wall -Werror -Wextra -pthread
 RM = rm -rf
 
-SRCS = main.c scheduler/algorithms.c \
-	   texts/errors.c texts/parser.c \
-	   memory/free.c memory/allocation.c \
-	   threads/time.c threads/main_thread.c \
-	   threads/thread.c threads/aux_thread.c threads/aux_funcs.c
-OBJ_DIR = obj
+ARGS = ./codexion 4 905 100 10 100 10 100 edf
+
+SRCS_DIR = coders
+SRCS_END = allocation.c arbiter.c coder_thread.c \
+	   errors.c free.c heap.c monitor_thread.c \
+	   main.c parser.c time.c utilities.c
+SRCS = $(SRCS_END:%=$(SRCS_DIR)/%)
+
+OBJ_DIR = $(SRCS_DIR)/obj
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
-HEADER = codexion.h
+HEADER = $(SRCS_DIR)/codexion.h
 NAME = codexion
 
 # All needs to be always the first rule
@@ -48,5 +51,7 @@ fclean: clean
 
 re : clean all
 
-test:
-	valgrind -s --tool=helgrind ./codexion 50 270 100 50 50 5 20 edf
+test: $(NAME)
+	valgrind --tool=helgrind --history-level=full --check-stack-refs=yes --fair-sched=yes -s $(ARGS)
+	@sleep 2
+	valgrind --leak-check=full --show-leak-kinds=all $(ARGS)

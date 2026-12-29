@@ -6,13 +6,13 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 16:12:11 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/04 10:20:28 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:16:26 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../codexion.h"
+#include "codexion.h"
 
-int	ft_error(int type)
+int	show_error(int type)
 {
 	if (type == 1)
 	{
