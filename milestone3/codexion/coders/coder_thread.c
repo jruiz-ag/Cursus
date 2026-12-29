@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:37:40 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/29 17:02:51 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:08:28 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ static int	make_compilation(t_organisation *org, t_coders *coder, int id)
 		usleep(min(end_time - now_ms(), 5) * 1000);
 		pthread_mutex_lock(org->sensitive);
 	}
+	--coder->compiles_left;
 	free_dongles(org, id);
 	if (coder->kill == 1)
 		return (safe_exit(org, -1, -1), -1);
@@ -86,7 +87,6 @@ static void	make_refactoring(t_organisation *org, t_coders *coder, int id)
 		usleep(min(end_time - now_ms(), 5) * 1000);
 		pthread_mutex_lock(org->sensitive);
 	}
-	--coder->compiles_left;
 	pthread_mutex_unlock(org->sensitive);
 }
 

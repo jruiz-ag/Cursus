@@ -26,11 +26,11 @@ compilaciones.
 
 ### Estructura
 
-El `Makefile`, el ejecutable y el código fuente están en el directorio
-`milestone3/codexion/`:
+El `Makefile` está en la raíz del proyecto. El ejecutable se genera en esa
+misma ubicación y los fuentes se organizan dentro de `coders/`:
 
 ```text
-codexion/
+.
 ├── Makefile
 ├── README.md
 └── coders/
@@ -49,8 +49,7 @@ codexion/
 ```
 
 Todos los fuentes y el header están dentro de `coders/`. El Makefile coloca
-los objetos compilados en `coders/obj/` y deja el ejecutable `codexion` en la
-raíz del proyecto.
+los objetos compilados en `coders/obj/` y el ejecutable `codexion` en la raíz.
 
 Responsabilidades principales:
 
@@ -67,7 +66,7 @@ Responsabilidades principales:
 
 ### Compilación y pruebas
 
-Desde la raíz del proyecto:
+Ejecuta los comandos desde el directorio que contiene el `Makefile`:
 
 ```bash
 make
@@ -82,13 +81,14 @@ make          # Compila codexion
 make clean    # Elimina coders/obj/
 make fclean   # Elimina los objetos y el ejecutable
 make re       # Limpia y recompila
-make test     # Ejecuta la configuración de prueba con Helgrind
+make test     # Ejecuta las pruebas con Helgrind y Memcheck
 ```
 
-`make test` requiere Valgrind/Helgrind. La instrumentación ralentiza los hilos y
-puede cambiar el resultado temporal —incluido provocar un burnout en una carga
-que termina sin instrumentación—, por lo que no debe usarse para medir el
-rendimiento normal.
+`make test` requiere Valgrind. Ejecuta Helgrind para detectar problemas de
+sincronización y Memcheck para comprobar errores de memoria y fugas. La
+instrumentación ralentiza los hilos y puede cambiar el resultado temporal
+—incluido provocar un burnout en una carga que termina sin instrumentación—,
+por lo que no debe usarse para medir el rendimiento normal.
 
 ### Ejecución
 
@@ -112,11 +112,10 @@ El programa requiere exactamente ocho argumentos:
 | `scheduler` | Política de arbitraje | Exactamente `fifo` o `edf` |
 
 El subject define que la simulación se detenga cuando todos hayan completado
-`number_of_compiles_required` compilaciones. En la implementación actual,
-`compiles_left` se decrementa al finalizar refactoring; por tanto, el cierre
-espera al final del ciclo completo de compile/debug/refactor. Para cumplir el
-criterio de parada literalmente, el contador debe reflejar compilaciones
-completadas y la finalización debe coordinarse al terminar la última requerida.
+`number_of_compiles_required` compilaciones. `compiles_left` se decrementa al
+finalizar cada compilación; el monitor detiene la simulación cuando todos los
+coders alcanzan el objetivo. Por ello, no se espera a que termine el debugging
+o el refactoring posteriores a la última compilación requerida.
 
 Ejemplos:
 
@@ -211,7 +210,7 @@ mezclen entre hilos.
   *Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment*.
 - Páginas de manual: `pthreads(7)`, `gettimeofday(2)`, `usleep(3)` y
   `pthread_cond_wait(3)`.
-- Subject del proyecto: [`es.subject.pdf`](../../subjects/milestone3/codexion/es.subject.pdf).
+- Subject oficial del proyecto de Codexion de 42.
 
 ### Uso de Inteligencia Artificial
 
