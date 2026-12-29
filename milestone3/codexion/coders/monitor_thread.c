@@ -6,7 +6,7 @@
 /*   By: jruiz-ag <jruiz-ag@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:00:02 by jruiz-ag          #+#    #+#             */
-/*   Updated: 2026/12/29 17:12:31 by jruiz-ag         ###   ########.fr       */
+/*   Updated: 2026/12/29 17:57:52 by jruiz-ag         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,7 +118,6 @@ static void	monitor_loop(t_organisation *org, t_config *config)
 	while (flag == 0)
 	{
 		total = 0;
-		dispatch_requests(org);
 		check_burnout(org, config, &total, &flag);
 		if (total == config->number_of_coders)
 		{
@@ -129,6 +128,8 @@ static void	monitor_loop(t_organisation *org, t_config *config)
 			pthread_mutex_unlock(org->sensitive);
 			flag = 1;
 		}
+		if (flag == 0)
+			dispatch_requests(org);
 		usleep(100);
 	}
 }
